@@ -1,0 +1,19 @@
+{
+ "done": {},
+ "fail": {
+  "elemental|": 1
+ },
+ "line_bank": [],
+ "tg": {
+  "day": "2026-12-15",
+  "dms": 1,
+  "joins": 0,
+  "vault_index": {},
+  "vault_eng_ids": [],
+  "vault_ver": 2,
+  "asked": {
+   "elemental||": "2026-12-15"
+  }
+ },
+ "rev": 1
+}
