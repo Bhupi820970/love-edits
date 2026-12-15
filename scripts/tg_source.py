@@ -337,6 +337,8 @@ def transcribe_windows(path, ai, wins):
     for j, sg in enumerate(out): sg["i"] = j
     return out
 
+MIN_PLAN_SEC = float(os.environ.get("MIN_PLAN_SEC", "17")); _DUR = 1e9
+
 def run_plan(state, p):
     import plan_mode as PM
     t, ep = PM.as_title(p); k = key_of(t, ep)
@@ -376,9 +378,17 @@ def _retry_full(state, p, t, ep, k, slug, path, ai, segs):
     return _cut_plan(state, p, t, ep, k, slug, path, ai, segs, ids)
 
 def _cut_plan(state, p, t, ep, k, slug, path, ai, segs, ids):
+    global _DUR
+    _DUR = float(probe(path)["format"].get("duration") or 1e9)
     bs = [(bounds(segs, i)[0], bounds(segs, j)[1]) for i, j in ids]
+    if (p.get("edit") or {}).get("continuous") or bs[-1][1] - bs[0][0] <= 30:
+        bs = [(bs[0][0], bs[-1][1])]                         # lines close together: keep the whole scene, not lone lines
     total = sum(b - a for a, b in bs)
-    if not (3 <= total <= 45): log("L:rt"); return "fail"
+    if total < MIN_PLAN_SEC:                                 # short plan (e.g. 2 lines = 6s): add the scene around it so the edit is 16s+
+        need = MIN_PLAN_SEC - total; a0 = max(0.0, bs[0][0] - need * 0.55); room = bs[0][0] - a0
+        bs[0] = (a0, bs[0][1]); bs[-1] = (bs[-1][0], min(_DUR, bs[-1][1] + need - room))
+        total = sum(b - a for a, b in bs)
+    if not (3 <= total <= 60): log("L:rt"); return "fail"
     os.makedirs(os.path.join(WORK, "out"), exist_ok=True)
     n = int(time.time()) % 100000; parts = []
     for q, (a, b) in enumerate(bs):
@@ -386,10 +396,14 @@ def _cut_plan(state, p, t, ep, k, slug, path, ai, segs, ids):
     final = os.path.join(WORK, "out", f"tg-{slug}-p{n}.mp4"); concat(parts, final)
     for pp in parts: os.remove(pp)
     lines = []
-    for (i, j), (a, b) in zip(ids, bs):
+    off = 0.0; rng = []                                     # each range's start inside the final clip
+    for a, b in bs: rng.append((a, b, off)); off += b - a
+    for i, j in ids:
+        a, b, o = next(r for r in rng if r[0] - 0.5 <= segs[i]["s"] <= r[1] + 0.5)
         ws = [w for s2 in segs[i:j + 1] for w in s2["words"]]
-        lines.append({"t": " ".join(s2["t"] for s2 in segs[i:j + 1]), "start": a, "end": b,
-                      "words": [{"w": w["w"].strip(), "s": round(w["s"] - a, 3), "e": round(w["e"] - a, 3)} for w in ws]})
+        ls, le = ws[0]["s"], ws[-1]["e"]
+        lines.append({"t": " ".join(s2["t"] for s2 in segs[i:j + 1]), "start": ls, "end": le, "at": round(o + ls - a, 3),
+                      "words": [{"w": w["w"].strip(), "s": round(w["s"] - ls, 3), "e": round(w["e"] - ls, 3)} for w in ws]})
     hook = str(p.get("hook") or p.get("top") or "").strip()
     item = {"file": os.path.basename(final), "title": t["title"], "type": t["type"], "season": t.get("season"), "episode": ep,
             "hook": hook[:90], "from_plan": bool(hook), "plan_id": p["_id"], "song": p.get("song"), "lines": lines,

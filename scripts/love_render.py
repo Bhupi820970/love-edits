@@ -92,14 +92,15 @@ def main(man, idx, clip, song, out):
     head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
             f"Style: Top,Playfair Display,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,8,90,90,{max(120, cy - 230)},1\n"
-            f"Style: Sub,Montserrat,50,&H0000E6FF,&H0000E6FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,3,1,8,80,80,{cy + ch + 40},1\n\n"
+            f"Style: Sub,Montserrat,50,&H0000E6FF,&H0000E6FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,3,1,8,80,80,{cy + ch - 170},1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     ev = [f"Dialogue: 1,{t(0)},{t(total)},Top,,0,0,0,,{{\\fad(400,0)}}{top_ass}"]
     pos = 0.0
     for l in lines:     # one subtitle per spoken line, sentence case like the refs
         ln = l["end"] - l["start"]; txt = esc(l["t"].strip())
-        if txt: ev.append(f"Dialogue: 0,{t(pos)},{t(pos + ln)},Sub,,0,0,0,,{{\\fad(120,120)}}{txt}")
-        pos += ln
+        at = float(l.get("at", pos))                     # plan clips keep the scene around lines: real spot in the clip
+        if txt: ev.append(f"Dialogue: 0,{t(at)},{t(at + ln)},Sub,,0,0,0,,{{\\fad(120,120)}}{txt}")
+        pos = at + ln
     ass = os.path.abspath(out + ".ass"); open(ass, "w").write(head + "\n".join(ev) + "\n")
     v = (f"color=c=black:s={W}x{H}:r=30:d={total:.2f}[bg];"
          f"[0:v]scale={CW}:{ch}:force_original_aspect_ratio=increase,crop={CW}:{ch},setsar=1,eq=saturation=0.92:contrast=1.03,format=rgba[c];"
