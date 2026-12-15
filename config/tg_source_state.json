@@ -1,19 +1,47 @@
 {
- "done": {},
+ "done": {
+  "titanic|1997": {
+   "made": 1,
+   "visits": 1,
+   "ts": 1797360750.777367,
+   "at": "2026-12-15",
+   "ranges": [
+    [
+     4892.44,
+     4895.14
+    ],
+    [
+     5074.3,
+     5077.14
+    ]
+   ]
+  }
+ },
  "fail": {
   "elemental|": 1
  },
- "line_bank": [],
+ "line_bank": [
+  "48624d8160b1",
+  "83ae58d6cd3f"
+ ],
  "tg": {
   "day": "2026-12-15",
-  "dms": 1,
+  "dms": 5,
   "joins": 0,
-  "vault_index": {},
-  "vault_eng_ids": [],
+  "vault_index": {
+   "the notebook|2004|": 2,
+   "pride prejudice|2005|": 3,
+   "titanic|1997|": 4
+  },
+  "vault_eng_ids": [
+   2,
+   3,
+   4
+  ],
   "vault_ver": 2,
   "asked": {
    "elemental||": "2026-12-15"
   }
  },
- "rev": 1
+ "rev": 2
 }
