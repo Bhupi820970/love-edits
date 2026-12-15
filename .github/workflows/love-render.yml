@@ -3,10 +3,15 @@ on:
   workflow_dispatch:
     inputs:
       count: { description: "videos to make", required: false, default: "3" }
+  workflow_run:
+    workflows: [tg-source]
+    types: [completed]
+concurrency: { group: love-render, cancel-in-progress: false }
 permissions:
   contents: write
 jobs:
   render:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -20,7 +25,7 @@ jobs:
         run: mkdir -p dl && gh release download tg-dialogue -D dl --clobber || echo "no clips yet"
       - name: Render
         env:
-          COUNT: ${{ inputs.count }}
+          COUNT: ${{ inputs.count || '3' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
