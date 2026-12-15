@@ -32,12 +32,51 @@ Mark ONE or TWO words to accent with *stars*. No emojis, no hashtags, no movie n
     except Exception: pass
     return "some people just *feel* like home"
 
+GATE = """These {n} frames are from one short movie/series clip for a LOVE / romance Shorts channel.
+Accept ONLY if: a woman/girl, or a romantic couple (two people with romantic chemistry, incl. animated Disney/Pixar couples),
+is clearly visible as a main subject, AND the mood is romantic, tender, longing or heartbreak.
+Reject: men only, no woman on screen, action/war/violence/politics/business, crowds, text-heavy or watermark-heavy frames.
+Return JSON {{"ok": true/false, "woman": true/false, "couple": true/false, "mood": "one word", "why": "short"}}"""
+
+def groq_vision(prompt, imgs):
+    import base64, urllib.request
+    keys = [os.environ[k] for k in sorted(os.environ) if re.fullmatch(r"GROQ_API_KEY(_\d+)?", k) and os.environ[k]]
+    content = [{"type": "text", "text": prompt}] + [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode()}} for p in imgs[:5]]
+    body = json.dumps({"model": "meta-llama/llama-4-scout-17b-16e-instruct", "messages": [{"role": "user", "content": content}],
+                       "response_format": {"type": "json_object"}, "temperature": 0.2}).encode()
+    for k in keys:
+        try:
+            req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body,
+                                         headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json", "User-Agent": "lv/1"})
+            with urllib.request.urlopen(req, timeout=90) as r: return json.loads(json.loads(r.read())["choices"][0]["message"]["content"])
+        except Exception: print("Q:x", flush=True)
+    raise RuntimeError("groq failed")
+
+def romance_ok(clip):
+    """Vision gate: the clip must show a woman or a romantic couple and feel romantic. Fails closed."""
+    import tempfile
+    d = dur(clip); tmp = tempfile.mkdtemp(); imgs = []
+    for i in range(4):
+        p = os.path.join(tmp, f"{i}.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{d*(i+0.5)/4:.2f}", "-i", clip, "-frames:v", "1", "-vf", "scale=480:-2", p])
+        if os.path.exists(p): imgs.append(p)
+    prompt = GATE.format(n=len(imgs))
+    try:
+        from tg_common import gemini_json
+        r = gemini_json(prompt, 0.1, images=imgs)
+    except Exception:
+        try: r = groq_vision(prompt, imgs)
+        except Exception: return False
+    return bool(r.get("ok")) and bool(r.get("woman") or r.get("couple"))
+
 def mask(cw, ch, path):
     from PIL import Image, ImageDraw
     m = Image.new("L", (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, ch - 1], R, fill=255); m.save(path)
 
 def main(man, idx, clip, song, out):
     item = json.load(open(man))[int(idx)]
+    if os.environ.get("SKIP_GATE") != "1" and not romance_ok(clip):
+        print("L:notlove"); sys.exit(3)
     lines = item["lines"]; d = dur(clip); total = d + 0.8
     sw, shh = wh(clip); ch = int(round(CW * shh / sw / 2) * 2); ch = min(ch, 1100)
     cy = (H - ch) // 2 - 60

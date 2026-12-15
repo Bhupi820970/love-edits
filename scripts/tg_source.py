@@ -265,7 +265,8 @@ Segments are listed as [id] start-end: text. Pick up to {n} EXCHANGES. Each exch
 order they should play, forming a tiny standalone story: setup -> reply -> punchline (or one iconic line + reaction).
 Lines MAY come from different scenes/times of the film if they connect naturally and make sense together.
 Rules:
-- LOVE CHANNEL: pick romantic, tender, heartbreaking or wholesome lines about love, missing someone, loyalty, choosing someone,
+- LOVE CHANNEL: ONLY moments between a romantic couple (man & woman / two lovers, incl. animated couples) or a girl
+  talking about love. Pick romantic, tender, heartbreaking or wholesome lines about love, missing someone, loyalty, choosing someone,
   soulmates, healing and relationships. Prefer famous/iconic romantic quotes fans share online. No violence, no threats, no insults.
 - Each chosen segment must be a COMPLETE sentence or thought (no cut-off words), 1.5-12 s long, clearly spoken.
 - Whole exchange 6-28 s. Must make sense to someone who never saw the film. No narration, no songs, no background chatter.

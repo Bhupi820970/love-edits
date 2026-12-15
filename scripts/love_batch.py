@@ -12,7 +12,8 @@ for man in sorted(glob.glob("dl/*.json")):
         if n >= limit or it.get("file") in done or not os.path.exists(clip): continue
         out = f"out/love-{len(done)+1:04d}.mp4"
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "love_render.py"), man, str(i), clip, random.choice(songs), out])
-        print("L:ok" if r.returncode == 0 else "L:fail", flush=True)
+        print({0: "L:ok", 3: "L:rej"}.get(r.returncode, "L:fail"), flush=True)
         if r.returncode == 0: done.append(it["file"]); n += 1
+        elif r.returncode == 3: done.append(it["file"])   # not romantic: never retry
 json.dump(done, open(LEDGER, "w"), indent=1)
 print("L:made", n)
