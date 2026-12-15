@@ -40,5 +40,5 @@ jobs:
       - name: Save ledger
         run: |
           git config user.name love-bot; git config user.email bot@users.noreply.github.com
-          git add config/love_rendered.json; git diff --cached --quiet && exit 0
+          git add config/love_rendered.json config/script_requests.json 2>/dev/null; git diff --cached --quiet && exit 0
           git commit -qm "love: ledger"; for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

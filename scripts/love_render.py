@@ -19,8 +19,11 @@ def t(x):
     x = max(0, x); return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 def esc(s): return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
-def top_line(item):
-    from tg_common import gemini_json
+def top_line(item, cid=""):
+    import drive_scripts
+    o = drive_scripts.get(cid) if cid else None          # 1) script written in Drive by Gemini/Grok app
+    if o and 2 <= len(str(o.get("top", "")).split()) <= 14: return str(o["top"]).strip().strip('"')
+    from tg_common import gemini_json                     # 2) fallback: API
     talk = " / ".join(l["t"] for l in item["lines"])
     try:
         r = gemini_json(f"""Write the soft top text for a romantic/wholesome YouTube Short of this movie moment.
@@ -81,7 +84,7 @@ def main(man, idx, clip, song, out):
     sw, shh = wh(clip); ch = int(round(CW * shh / sw / 2) * 2); ch = min(ch, 1100)
     cy = (H - ch) // 2 - 60
     mp = os.path.abspath(out + ".mask.png"); mask(CW, ch, mp)
-    top = top_line(item)
+    top = top_line(item, os.path.splitext(os.path.basename(clip))[0])
     # mixed fonts: normal words white serif, accented words italic peach
     top_ass = " ".join(("{\\fnPoppins\\i1\\c&H9FC8FF&}" + esc(w.strip("*")) + "{\\fnPlayfair Display\\i0\\c&HFFFFFF&}") if w.startswith("*") else esc(w)
                        for w in top.split())

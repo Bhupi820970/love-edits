@@ -1,1 +1,9 @@
-{"type": "love", "vault": "Love_Vault", "data": "Love_Data", "about": "private", "language": "en", "format": "shorts_9x16"}
+{
+ "type": "love",
+ "vault": "Love_Vault",
+ "data": "Love_Data",
+ "about": "private",
+ "language": "en",
+ "format": "shorts_9x16",
+ "script_doc": "1aZyhz_N_ElJy-wTFdlQwiAsrvMguX0M3nqGs8szo4NE"
+}
