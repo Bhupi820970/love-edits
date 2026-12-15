@@ -20,6 +20,7 @@ def t(x):
 def esc(s): return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 def top_line(item, cid=""):
+    if item.get("from_plan") and 2 <= len(str(item.get("hook","")).split()) <= 14: return item["hook"].strip()   # 0) Drive plan file
     import drive_scripts
     o = drive_scripts.get(cid) if cid else None          # 1) script written in Drive by Gemini/Grok app
     if o and 2 <= len(str(o.get("top", "")).split()) <= 14: return str(o["top"]).strip().strip('"')
