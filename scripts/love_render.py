@@ -91,10 +91,13 @@ def main(man, idx, clip, song, out):
                        for w in top.split())
     head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: Top,Playfair Display,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,8,90,90,{max(120, cy - 230)},1\n"
-            f"Style: Sub,Montserrat,50,&H0000E6FF,&H0000E6FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,3,1,8,80,80,{cy + ch - 170},1\n\n"
+            # white top bar hook (BiBi Dec 16): black bold text on a white box, sitting just above the picture
+            f"Style: Top,Montserrat,54,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,1,0,0,0,100,100,0,0,3,22,0,2,70,70,{H - cy + 34},1\n"
+            # caption INSIDE the picture, near its bottom edge (never on faces)
+            f"Style: Sub,Montserrat,46,&H0000E6FF,&H0000E6FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,{H - (cy + ch) + 26},1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
-    ev = [f"Dialogue: 1,{t(0)},{t(total)},Top,,0,0,0,,{{\\fad(400,0)}}{top_ass}"]
+    top_ass = esc(top.replace("*", "").strip())          # plain black text on the white bar
+    ev = [f"Dialogue: 1,{t(0)},{t(total)},Top,,0,0,0,,{{\\fad(300,0)}}{top_ass}"]
     pos = 0.0
     for l in lines:     # one subtitle per spoken line, sentence case like the refs
         ln = l["end"] - l["start"]; txt = esc(l["t"].strip())
