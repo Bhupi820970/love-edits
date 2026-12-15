@@ -265,11 +265,12 @@ Segments are listed as [id] start-end: text. Pick up to {n} EXCHANGES. Each exch
 order they should play, forming a tiny standalone story: setup -> reply -> punchline (or one iconic line + reaction).
 Lines MAY come from different scenes/times of the film if they connect naturally and make sense together.
 Rules:
-- Prefer famous/iconic quotes of this title (what fans quote online), threats, comebacks, emotional or funny punchlines.
+- LOVE CHANNEL: pick romantic, tender, heartbreaking or wholesome lines about love, missing someone, loyalty, choosing someone,
+  soulmates, healing and relationships. Prefer famous/iconic romantic quotes fans share online. No violence, no threats, no insults.
 - Each chosen segment must be a COMPLETE sentence or thought (no cut-off words), 1.5-12 s long, clearly spoken.
 - Whole exchange 6-28 s. Must make sense to someone who never saw the film. No narration, no songs, no background chatter.
 - Never reuse a segment id across exchanges. Skip anything in this banned list of already-used lines: {banned}
-Return JSON: {{"exchanges":[{{"ids":[..],"hook":"SAVAGE on-screen hook: one full punchy English sentence, 8-14 words, makes people stop scrolling","why":"short","score":1-10}}]}}
+Return JSON: {{"exchanges":[{{"ids":[..],"hook":"soft relatable on-screen line about love, 5-10 words, the kind people send to their partner","why":"short","score":1-10}}]}}
 Transcript:
 {lines}"""
 

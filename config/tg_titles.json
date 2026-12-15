@@ -1,0 +1,280 @@
+{
+ "note": "English audio only. Love channel only.",
+ "titles": [
+  {
+   "title": "The Notebook",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "La La Land",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Titanic",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Pride & Prejudice",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "About Time",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Me Before You",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "A Walk to Remember",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "The Fault in Our Stars",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "500 Days of Summer",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Before Sunrise",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Notting Hill",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Meet Joe Black",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "All the Bright Places",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Materialists",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Past Lives",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Up",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Tangled",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Elemental",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Aladdin",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "The Lion King",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "The Little Mermaid",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Beauty and the Beast",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "High School Musical",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Twilight",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "The Vow",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Dear John",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Love, Rosie",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Silver Linings Playbook",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Crazy Rich Asians",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "The Proposal",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Pretty Woman",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "When Harry Met Sally",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Five Feet Apart",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "To All the Boys I've Loved Before",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Anyone But You",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "The Holiday",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Purple Hearts",
+   "type": "movie",
+   "priority": 8
+  },
+  {
+   "title": "Friends",
+   "type": "series",
+   "season": 1,
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "priority": 7
+  },
+  {
+   "title": "How I Met Your Mother",
+   "type": "series",
+   "season": 1,
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "priority": 7
+  },
+  {
+   "title": "Bridgerton",
+   "type": "series",
+   "season": 1,
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "priority": 7
+  },
+  {
+   "title": "Normal People",
+   "type": "series",
+   "season": 1,
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "priority": 7
+  },
+  {
+   "title": "Modern Family",
+   "type": "series",
+   "season": 1,
+   "episodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "priority": 7
+  }
+ ]
+}
