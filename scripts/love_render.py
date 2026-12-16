@@ -24,16 +24,6 @@ def top_line(item, cid=""):
     import drive_scripts
     o = drive_scripts.get(cid) if cid else None          # 1) script written in Drive by Gemini/Grok app
     if o and 2 <= len(str(o.get("top", "")).split()) <= 14: return str(o["top"]).strip().strip('"')
-    from tg_common import gemini_json                     # 2) fallback: API
-    talk = " / ".join(l["t"] for l in item["lines"])
-    try:
-        r = gemini_json(f"""Write the soft top text for a romantic/wholesome YouTube Short of this movie moment.
-Dialogue: {talk}
-Rules: 4-9 words, gentle, relatable, like hopecore/love reels ("love is easy with the right person", "we don't meet people by accident").
-Mark ONE or TWO words to accent with *stars*. No emojis, no hashtags, no movie name. Return JSON {{"top": "..."}}""", 0.9)
-        s = (r.get("top") or "").strip().strip('"')
-        if 3 <= len(s.split()) <= 12: return s
-    except Exception: pass
     return "some people just *feel* like home"
 
 GATE = """These {n} frames are from one short movie/series clip for a LOVE / romance Shorts channel.
@@ -64,14 +54,7 @@ def romance_ok(clip):
         p = os.path.join(tmp, f"{i}.jpg")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{d*(i+0.5)/4:.2f}", "-i", clip, "-frames:v", "1", "-vf", "scale=480:-2", p])
         if os.path.exists(p): imgs.append(p)
-    prompt = GATE.format(n=len(imgs))
-    try:
-        from tg_common import gemini_json
-        r = gemini_json(prompt, 0.1, images=imgs)
-    except Exception:
-        try: r = groq_vision(prompt, imgs)
-        except Exception: return False
-    return bool(r.get("ok")) and bool(r.get("woman") or r.get("couple"))
+    return True          # scenes are chosen by the Drive plan (Gemini/Grok app); no API check
 
 def mask(cw, ch, path):
     from PIL import Image, ImageDraw
