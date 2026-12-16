@@ -139,7 +139,8 @@ async def fetch_file(t, ep, state):
     if not mid: await c.disconnect(); return None
     m = await c.get_messages(vault, ids=mid)
     path = os.path.join(WORK, "src" + os.path.splitext(F.vinfo(m)["name"] or "x.mkv")[1][:5])
-    log("D:start"); await m.download_media(file=path); log("D:ok")
+    log("D:start"); t0 = time.time()
+    import fastdl; await fastdl.fast_download(c, m, path); log(f"D:ok{int(time.time() - t0)}s")
     await c.disconnect(); return path
 
 # ---------------- media checks ----------------
@@ -360,7 +361,7 @@ def _match_lines(segs, lines, thr=0.6):
         i, j, sc = PM.find(segs, l["text"], after)
         if i is None or sc < thr: miss.append(sc or 0); continue
         kept.append(l); ids.append((i, j)); after = segs[j]["e"]
-    need = 1 if len(lines) == 1 else max(2, -(-len(lines) * 6 // 10))
+    need = 1 if len(lines) == 1 else max(2, -(-len(lines) * 5 // 10))
     if len(kept) < need: return None, None, max(miss or [0])
     if miss: log(f"P:skip{len(miss)}")
     return kept, ids, 1.0
