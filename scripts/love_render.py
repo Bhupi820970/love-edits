@@ -93,7 +93,7 @@ def main(man, idx, clip, song, out):
          f"[2:v]format=gray,scale={CW}:{ch}[m];[c][m]alphamerge[card];"
          f"[bg][card]overlay=(W-w)/2:{cy}:shortest=0,tpad=stop_mode=clone:stop_duration=0.8,trim=0:{total:.2f},subtitles='{ass}':fontsdir='{FONT_DIR}',format=yuv420p[vout];"
          f"[0:a]apad=pad_dur=0.8,loudnorm=I=-15:TP=-1.5[dl];"
-         f"[1:a]atrim=0:{total+0.3:.2f},asetpts=PTS-STARTPTS,volume=0.16,afade=t=in:d=0.6,afade=t=out:st={total-0.6:.2f}:d=0.6[mus];"
+         f"[1:a]atrim=0:{total+0.3:.2f},asetpts=PTS-STARTPTS,volume='if(lt(t,1.0),0.5-0.28*t,0.22)':eval=frame,afade=t=out:st={total-0.6:.2f}:d=0.6[mus];"
          f"[dl][mus]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]")
     sh(["ffmpeg", "-y", "-v", "error", "-i", clip, "-ss", os.environ.get("SONG_START", "20"), "-i", song, "-loop", "1", "-i", mp,
         "-filter_complex", v, "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "slow",
